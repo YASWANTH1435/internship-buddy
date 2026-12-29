@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Any, Callable
 
@@ -33,9 +34,11 @@ with 0-1 years of experience; do not show roles requiring two or more years."""
 
 
 def _settings() -> dict[str, str]:
-    """Read the API key and optional model setting from this project's .env file."""
+    """Read settings from the project's .env file, overridden by environment variables."""
     values = dotenv_values(Path(__file__).with_name(".env"))
-    return {key: str(value) for key, value in values.items() if value is not None}
+    settings = {key: str(value) for key, value in values.items() if value is not None}
+    settings.update({key: value for key, value in os.environ.items() if value})
+    return settings
 
 
 def _openai_tools() -> list[dict[str, Any]]:
@@ -96,7 +99,7 @@ def handle_message(
     openrouter_key = settings.get("OPENROUTER_API_KEY", "").strip()
     api_key = openrouter_key or settings.get("OPENAI_API_KEY", "").strip()
     if not api_key and client is None:
-        raise RuntimeError("Set OPENAI_API_KEY or OPENROUTER_API_KEY in the project's .env file.")
+        raise RuntimeError("Set OPENAI_API_KEY or OPENROUTER_API_KEY as an environment variable or in .env.")
     is_openrouter = api_key.startswith("sk-or-")
 
     memory = memory or JobMemory()

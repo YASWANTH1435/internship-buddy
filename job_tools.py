@@ -90,7 +90,6 @@ def adzuna_jobs(
         "where": where.strip() or "India",
         "results_per_page": str(limit),
         "sort_by": "date",
-        "sort_dir": "down",
         "max_days_old": "30",
         "content-type": "application/json",
     }

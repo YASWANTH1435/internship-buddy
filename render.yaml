@@ -1,0 +1,28 @@
+services:
+  - type: worker
+    name: internship-buddy
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    disk:
+      name: internship-buddy-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: JOB_MEMORY_DB
+        value: /var/data/job_memory.sqlite3
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.3-codex
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
